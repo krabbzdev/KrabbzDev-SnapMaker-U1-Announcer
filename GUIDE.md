@@ -169,7 +169,10 @@ awake and signed in, and run the app on **one PC only**, or every announcement p
 - **Chamber light:** the **lightbulb** on each printer's card (amber when the light is on, an outline when it's off) switches the chamber LED. Like speed control, anyone who can open the dashboard can use it. Turning the light off during a print leaves timelapse frames dark. To remove the button, set `"AllowLightControl": false` in `settings.json`.
 - **Print controls:** on a printer's card, **Pause** and **Resume** appear while a print is running or paused. **Cancel** sits next to them, asks you to confirm first, and is **off by default** because a cancelled print can't be resumed. **Flow** (80% to 120%, steps of 5%) and the **Part** and **Chamber** fans (steps of 10%) have their own **−** and **+**. Each control has an on/off switch in **Settings → Dashboard → Printer controls**, together with the speed and light controls. A control that's switched off disappears from the dashboard and the app refuses it. Like speed, anyone who can open the dashboard can use these, so only share the address with people you trust. Heater temperatures, moving or homing the printer, emergency stop and restarts are left out on purpose.
 - **Filament and firmware:** each toolhead tile shows the loaded filament type (hover for vendor and sub-type), and the firmware version is at the bottom of each printer's card. The printers don't report how much filament is left on a spool.
-- **Estimated cost:** the green box under each print works out what its filament costs from the weight in the sliced file, against a 1000 g roll. Set your cost per roll in **Settings → Dashboard → Estimated cost** (it starts at $20), and the box's name shows it.
+- **Estimated cost:** the green box under each print works out what its filament costs from the weight in the sliced file, against a 1000 g roll. Set your cost per roll in **Settings → Dashboard → Estimated cost** (it starts at $20), and the box's name shows it. It also shows the cost so far.
+- **Filament used:** next to the cost, a spool that empties as the print goes, the grams used out of the file's total, a percentage bar, the length, and how much is left. A file sliced without a weight shows meters only.
+- **Fans:** the part fan, chamber fan and exhaust share one box, each with a bar and, where allowed, its − / + buttons.
+- **Edit roll:** click a toolhead tile to tell the printer what filament is on it: type, brand, variant and colour. It is saved on the printer, the same as editing the roll on its screen, and the printer resets that toolhead's flow calibration value. It isn't offered while a print is running or paused, on an empty toolhead, or for a roll the printer identified itself. Names can use letters, numbers and + . _ - only (no spaces).
 - **Alexa on/off:** **Settings → Alexa → Announce on Alexa** switches spoken alerts off and
   on without losing your settings.
 - **Updates** install themselves (checked once a day). If you turned automatic updates off, or an update fails, the app
@@ -182,7 +185,7 @@ awake and signed in, and run the app on **one PC only**, or every announcement p
 ## Settings reference
 
 Open **Settings** from the tray icon (right-click → **Settings**) or the dashboard's cog wheel
-button. It has five tabs. Nothing changes until you click **Save**; **Cancel** throws your edits away.
+button. It has five tabs. Nothing changes until you click **Save**, which applies your changes at once and returns to Overview. If you leave Settings or close the window with unsaved changes, it asks **Save now?** first. **Cancel** throws your edits away.
 
 ### Printers tab
 
@@ -194,7 +197,7 @@ button. It has five tabs. Nothing changes until you click **Save**; **Cancel** t
 | **IP address** | The printer's address on your network. **Best to set a static IP for every printer** (a DHCP reservation in your router, see the top of this guide) so this address never changes. |
 | **Add printer / Remove selected** | Add printer puts the cursor in the empty bottom row. Remove selected deletes the row you last clicked. |
 | **Check printers** | Tries every printer in the list and shows each one's status, so you can spot a wrong address right away. |
-| **Scan network** | Looks for printers on your network and lists the ones that answer. Add them from the list, or use it when a printer shows Offline because its IP address changed: the app remembers each printer's MAC address and offers to move it to its new address. Click **Save** afterwards. |
+| **Scan network** | Looks for printers on your network and lists the ones that answer. Add them from the list, or use it when a printer shows Offline because its IP address changed: the app remembers each printer's MAC address and offers to move it to its new address. Afterwards it asks **Save now?**. The app also runs this by itself: when a printer it knows goes offline, it looks for it once and then every 4 hours, and updates the address if the printer turns up somewhere else. If it isn't found (it's probably switched off) nothing is shown. |
 | **Check every (seconds)** | How often the app asks each printer for its status (10 to 600, default 30). Lower is more up to date but busier. |
 
 ### Alerts tab
@@ -232,6 +235,7 @@ button. It has five tabs. Nothing changes until you click **Save**; **Cancel** t
 | **Cancel print** | Off by default. Asks you to confirm first, and a cancelled print can't be resumed. |
 | **Part and chamber fans − / +** | Fan speed in steps of 10%. |
 | **Chamber light** | The lightbulb button that switches the chamber LED. |
+| **Edit filament rolls** | Click a toolhead on the dashboard to set its roll's type, brand and colour. Not while printing. |
 | **Cost per roll ($)** | The price of a 1000 g roll (default $20). The dashboard multiplies it by the weight in the sliced file to show what each print's filament cost. |
 
 **Printer controls** are the buttons on the dashboard that change a printer. Anyone who can open the
@@ -262,7 +266,7 @@ Sinric App Secret, so keep it somewhere private.
 | An Echo doesn't speak | Check that **Announce on Alexa** is ticked, that both doorbells are green in Sinric Pro, that each doorbell has its Alexa routine (see step 2 above) with the right Echo chosen, and that Do Not Disturb is off and the volume is up. |
 | The app says "Getting Node.js for Alexa alerts", Node.js wasn't found, or it couldn't reach the alert helper | The installer includes Node.js. If a copy doesn't have it, the app downloads the official Node.js from nodejs.org by itself (about 30 MB, checked against nodejs.org's published checksum) and then starts the alert helper. That happens once and needs an internet connection. If the download fails, the message says why; run **U1-Announcer1-Installer.exe** once to fix it. If there's no Node.js message at all, **Announce on Alexa** is probably off or the keys and IDs are blank. Tick it, fill them in and click **Save**: saving starts the helper. The log (**Settings → App → Open log**) has lines starting "Alert helper:" that say what went wrong. |
 | The doorbells stay red in Sinric Pro | The helper isn't running or can't sign in. Check the App Key, App Secret and doorbell IDs in **Settings → Alexa**, click **Save**, and look at the "Alert helper:" lines in the log. |
-| A printer shows **Offline** | Its IP address probably changed. Open **Settings → Printers**, click **Scan network**, accept the new address and click **Save**. Then set up an IP reservation so it doesn't happen again. |
+| A printer shows **Offline** | Its IP address probably changed. Open **Settings → Printers**, click **Scan network**, accept the new address and answer **Save now?** with Yes. The app also looks for a moved printer by itself when it goes offline and every 4 hours after. Then set up an IP reservation so it doesn't happen again. |
 | Dashboard won't load on a phone | Use the IP address from **Settings → Dashboard**, and make sure the PC allowed the app through Windows Firewall. |
 | Microsoft Defender blocks the download | Defender sometimes flags new, unsigned apps by mistake. Report it at [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/wdsi/filesubmission) as "Incorrectly detected". On a work PC, check with your IT team first. |
 | Something else | Right-click the tray icon → **Settings** → **General** → **Open log** to see what the app saw, or **Send feedback** to report it. |

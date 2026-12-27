@@ -14,7 +14,7 @@ I wanted Alexa to tell me when a print finished. I didn't want to keep walking t
 
 - **Alexa announcements:** Your Echo speaks up when a print finishes, fails, or is cancelled.
 - **Live dashboard:** It shows progress, model preview, temperatures, filament, and recent prints. You can open it on the PC or on any phone or computer on your network.
-- **Print controls:** You can pause, resume, and adjust speed, flow, fans, and the chamber light from the dashboard. Each control has an on/off switch in Settings.
+- **Print controls:** You can pause, resume, and adjust speed, flow, fans, and the chamber light from the dashboard, and set what filament is on each toolhead. Each control has an on/off switch in Settings.
 - **Reports and recordings:** You can see how much you printed over 7 days, 30 days, or all time, and play the timelapse videos saved on your printers.
 - **Windows notifications:** These show the printer, the print name, and how long it took.
 
