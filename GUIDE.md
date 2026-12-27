@@ -71,7 +71,7 @@ runs a small helper that does that for you, so there's nothing to start and no f
 
 Install the app first (see **Install** below), then:
 
-1. Open **Settings → Alexa** and tick **Announce on Alexa**.
+1. Open **Settings → Alexa** and switch on **Announce on Alexa**.
 2. Enter your Sinric **App Key**, **App Secret** and the two **doorbell IDs**, then click **Save**.
    Saving starts the helper.
 3. In Sinric Pro, both doorbells should turn from a red dot to green. If they stay red, check the App Key
@@ -132,15 +132,15 @@ delete `%APPDATA%\U1-Announcer` too for a clean slate.
 ## Set up the app
 
 The **Settings** window opens the first time you run the app. You can open it again any time from
-the tray icon (right-click → **Settings**) or from the dashboard (**Edit Configurations**).
+the tray icon (right-click → **Settings**) or from the dashboard (the cog wheel → **Settings**).
 
-1. **Alexa:** tick **Announce on Alexa**, enter your Sinric **App Key**, **App Secret** and the two
-   **doorbell IDs**, and click **Save**. Then click **Send test announcement**. Your Echo should say the
+1. **Alexa:** switch on **Announce on Alexa**, enter your Sinric **App Key**, **App Secret** and the two
+   **doorbell IDs**, and click **Save**. Then click **Send test**. Your Echo should say the
    "finished" phrase. (Leave **Alert helper address** as it is unless something else on the PC already uses
    that port.)
 2. **Printers:** add each printer's name (what Alexa will call it) and its IP address, then click
    **Check printers**. Each one should show its status.
-3. **Alerts** (on the App tab): choose which events alert you. Alexa says the fixed phrase from its routine. The
+3. **Alerts:** choose which events alert you. Alexa says the fixed phrase from its routine. The
    wording here is the Windows notification, and you can use `{printer}`, `{name}` (the print),
    `{time}` (how long it ran) and `{filament}` (about how much it used).
 4. Click **Save**.
@@ -150,9 +150,14 @@ awake and signed in, and run the app on **one PC only**, or every announcement p
 
 ## Everyday use
 
-- **Dashboard:** opens in your web browser when the app starts, at this PC's network (IP) address. Double-click
-  the tray icon or choose **Open dashboard** to open it again. To view it on a phone, use the address shown in
-  **Settings → App**.
+- **Dashboard:** double-click the tray icon or choose **Open dashboard** to open it in your web browser. It
+  uses this PC's network (IP) address when that answers, and `localhost` otherwise. It stays closed when the app
+  starts unless you switch on **Settings → Dashboard → Open the dashboard when the app starts**. To view it on a
+  phone, use the address shown in **Settings → Dashboard**.
+- **App window:** right-click the tray icon → **Open** for the **Overview**: each printer's state, progress,
+  time and filament, plus the dashboard and Alexa status. **Settings** is the button at the bottom of its sidebar.
+
+  ![The Overview](images/app-overview.png)
 - **Tray icon colour:** blue = printing, green = idle, red = error, grey = printer offline.
   Hover over it for each printer's status.
 - **Reports:** the **Reports** button shows how much you printed in the past 7 days, the past 30 days, or **all time** (everything the printers still have on record): prints, printing time and estimated filament, per printer and as a chart. Switch period with the buttons at the top of the report.
@@ -162,9 +167,9 @@ awake and signed in, and run the app on **one PC only**, or every announcement p
   `"AllowSpeedControl": false` in `settings.json`.
 - **Recordings:** the **Recordings** button lists the timelapse videos saved on your printers, grouped by printer, and plays them in the page. They stream straight from the printer, so nothing is copied to the PC, and you can skip around or download them. The printers don't offer a live camera feed.
 - **Chamber light:** the **lightbulb** on each printer's card (amber when the light is on, an outline when it's off) switches the chamber LED. Like speed control, anyone who can open the dashboard can use it. Turning the light off during a print leaves timelapse frames dark. To remove the button, set `"AllowLightControl": false` in `settings.json`.
-- **Print controls:** on a printer's card, **Pause** and **Resume** appear while a print is running or paused. **Cancel** sits next to them, asks you to confirm first, and is **off by default** because a cancelled print can't be resumed. **Flow** (80% to 120%, steps of 5%) and the **Part** and **Chamber** fans (steps of 10%) have their own **−** and **+**. Each control has an on/off switch in **Settings → Dashboard controls**, together with the speed and light controls. A control that's switched off disappears from the dashboard and the app refuses it. Like speed, anyone who can open the dashboard can use these, so only share the address with people you trust. Heater temperatures, moving or homing the printer, emergency stop and restarts are left out on purpose.
+- **Print controls:** on a printer's card, **Pause** and **Resume** appear while a print is running or paused. **Cancel** sits next to them, asks you to confirm first, and is **off by default** because a cancelled print can't be resumed. **Flow** (80% to 120%, steps of 5%) and the **Part** and **Chamber** fans (steps of 10%) have their own **−** and **+**. Each control has an on/off switch in **Settings → Dashboard → Printer controls**, together with the speed and light controls. A control that's switched off disappears from the dashboard and the app refuses it. Like speed, anyone who can open the dashboard can use these, so only share the address with people you trust. Heater temperatures, moving or homing the printer, emergency stop and restarts are left out on purpose.
 - **Filament and firmware:** each toolhead tile shows the loaded filament type (hover for vendor and sub-type), and the firmware version is at the bottom of each printer's card. The printers don't report how much filament is left on a spool.
-- **Estimated cost:** the green box under each print works out what its filament costs from the weight in the sliced file, against a 1000 g roll. Set your cost per roll in **Settings → Controls → Estimated cost** (it starts at $20), and the box's name shows it.
+- **Estimated cost:** the green box under each print works out what its filament costs from the weight in the sliced file, against a 1000 g roll. Set your cost per roll in **Settings → Dashboard → Estimated cost** (it starts at $20), and the box's name shows it.
 - **Alexa on/off:** **Settings → Alexa → Announce on Alexa** switches spoken alerts off and
   on without losing your settings.
 - **Updates** install themselves (checked once a day). If you turned automatic updates off, or an update fails, the app
@@ -172,25 +177,12 @@ awake and signed in, and run the app on **one PC only**, or every announcement p
   the dashboard's lower right. The **Check for updates** button in the dashboard looks for a newer
   version from any device; installing is only offered on the PC running the app. After an update,
   click the notification to see what's new.
-- **Edit Configurations** (dashboard top bar) opens the Settings window on the PC running the app.
+- **Cog wheel → Settings** (dashboard top right) opens the Settings window on the PC running the app.
 
 ## Settings reference
 
-Open **Settings** from the tray icon (right-click → **Settings**) or the dashboard's **Edit Configurations**
-button. It has four tabs. Nothing changes until you click **Save**; **Cancel** throws your edits away.
-
-### Alexa tab
-
-![The Alexa tab](images/settings-alexa.png)
-
-| Setting | What it does |
-|---|---|
-| **Announce on Alexa** | Master switch for spoken alerts. Off keeps all your keys and IDs but stops Alexa, and also stops the alert helper from running. Windows notifications are separate. |
-| **Sinric App Key** and **App Secret** | Your Sinric Pro login for the app (Sinric Pro → **Credentials**). Treat them like passwords. **Show** reveals what you typed. Stored in plain text in `settings.json`. |
-| **Finished doorbell ID** | The 24-character ID of the doorbell rung when a print finishes (Sinric Pro → **Devices**). |
-| **Failed doorbell ID** | The doorbell rung when a print fails or is cancelled. Pauses never ring a doorbell. |
-| **Alert helper address** | Where the app's small background helper listens, normally `http://127.0.0.1:8801`. Change it only if another program on the PC already uses that port. |
-| **Send test announcement** | Rings the Finished doorbell using your saved settings. If it fails, tick **Announce on Alexa** and click **Save** first. |
+Open **Settings** from the tray icon (right-click → **Settings**) or the dashboard's cog wheel
+button. It has five tabs. Nothing changes until you click **Save**; **Cancel** throws your edits away.
 
 ### Printers tab
 
@@ -200,42 +192,58 @@ button. It has four tabs. Nothing changes until you click **Save**; **Cancel** t
 |---|---|
 | **Name** | What the app, the notifications and the tray tooltip call the printer. |
 | **IP address** | The printer's address on your network. **Best to set a static IP for every printer** (a DHCP reservation in your router, see the top of this guide) so this address never changes. |
-| **Check every … seconds** | How often the app asks each printer for its status (10 to 600, default 30). Lower is more up to date but busier. |
+| **Add printer / Remove selected** | Add printer puts the cursor in the empty bottom row. Remove selected deletes the row you last clicked. |
 | **Check printers** | Tries every printer in the list and shows each one's status, so you can spot a wrong address right away. |
+| **Scan network** | Looks for printers on your network and lists the ones that answer. Add them from the list, or use it when a printer shows Offline because its IP address changed: the app remembers each printer's MAC address and offers to move it to its new address. Click **Save** afterwards. |
+| **Check every (seconds)** | How often the app asks each printer for its status (10 to 600, default 30). Lower is more up to date but busier. |
 
-To add a printer, type in the empty bottom row. To remove one, click the left edge of its row and press **Delete**.
-
-### Controls tab
-
-![The Controls tab](images/settings-controls.png)
-
-**Dashboard controls** are the buttons on the dashboard that change a printer. Anyone who can open the
-dashboard can use them, so switch off what you don't want. A switched-off control disappears from the
-dashboard and the app refuses it.
+### Alerts tab
 
 | Setting | What it does |
 |---|---|
+| **Finishes / Fails / Is cancelled** | Which outcomes alert you. Switching one off stops both the Alexa doorbell and the Windows notification for it. |
+| **Show a Windows notification** | Pops up a Windows notification for each alert, as well as Alexa. |
+| **Wording** | The text of the Windows notification for each outcome. It does not change what Alexa says (that's set in its routine). You can use `{printer}`, `{name}` (the print's file name), `{time}` (how long it ran) and `{filament}` (about how much it used). |
+
+### Alexa tab
+
+![The Alexa tab](images/settings-alexa.png)
+
+| Setting | What it does |
+|---|---|
+| **Announce on Alexa** | Master switch for spoken alerts. Off keeps all your keys and IDs but stops Alexa, and also stops the alert helper from running. Windows notifications are separate. |
+| **Send test** | Rings the Finished doorbell using your saved settings. If it fails, switch on **Announce on Alexa** and click **Save** first. |
+| **App Key** and **App Secret** | Your Sinric Pro login for the app (Sinric Pro → **Credentials**). Treat them like passwords. **Show the key and secret** reveals what you typed. The secret is stored encrypted, for your Windows account on this PC only. |
+| **Finished doorbell ID** | The 24-character ID of the doorbell rung when a print finishes (Sinric Pro → **Devices**). |
+| **Failed doorbell ID** | The doorbell rung when a print fails or is cancelled. Pauses never ring a doorbell. |
+| **Alert helper address** | Where the app's small background helper listens, normally `http://127.0.0.1:8801`. Change it only if another program on the PC already uses that port. |
+
+### Dashboard tab
+
+![The Dashboard tab](images/settings-dashboard.png)
+
+| Setting | What it does |
+|---|---|
+| **Addresses** | The links open the dashboard. Use the IP address one on phones and other computers. |
+| **Open the dashboard when the app starts** | Off by default. On opens the dashboard in your browser each time the app launches. |
 | **Speed − / +** | Print speed in 10% steps, 50% to 150%. |
 | **Flow − / +** | Flow rate, 80% to 120% in 5% steps. |
 | **Pause and resume** | The **Pause** and **Resume** buttons. |
 | **Cancel print** | Off by default. Asks you to confirm first, and a cancelled print can't be resumed. |
 | **Part and chamber fans − / +** | Fan speed in steps of 10%. |
 | **Chamber light** | The lightbulb button that switches the chamber LED. |
+| **Cost per roll ($)** | The price of a 1000 g roll (default $20). The dashboard multiplies it by the weight in the sliced file to show what each print's filament cost. |
 
-**Estimated cost → Cost per roll ($)** is the price of a 1000 g roll (default $20). The dashboard multiplies it by
-the weight in the sliced file to show what each print's filament cost.
+**Printer controls** are the buttons on the dashboard that change a printer. Anyone who can open the
+dashboard can use them, so switch off what you don't want. A switched-off control disappears from the
+dashboard and the app refuses it.
 
-### App tab
+### General tab
 
 | Setting | What it does |
 |---|---|
 | **Start with Windows** | Starts the app when you sign in to Windows. On by default. |
-| **Open the dashboard when the app starts** | Opens the dashboard in your browser each time the app launches. |
-| **Show a Windows notification too** | Pops up a Windows notification for each alert, in addition to Alexa. |
 | **Install updates automatically** | Checks once a day and installs new versions by itself, keeping your settings. Off means the app only tells you an update is available. |
-| **Alerts: Finished / Failed / Cancelled** | Tick which outcomes alert you. Unticking one stops both the Alexa doorbell and the Windows notification for it. |
-| **Alerts: wording** | The text of the Windows notification for each outcome. It does not change what Alexa says (that's set in its routine). You can use `{printer}`, `{name}` (the print's file name), `{time}` (how long it ran) and `{filament}` (about how much it used). |
-| **Dashboard addresses** | The links shown here open the dashboard. Use the IP address one on phones and other computers. |
 | **Back up settings… / Restore settings…** | Saves everything to a file, or loads it back (see below). The backup contains your Sinric App Secret. |
 | **Setup checklist** | Re-opens the first-run checklist. |
 | **Open log** | Opens the log file in Notepad. It's the first place to look when something doesn't work. |
@@ -243,7 +251,7 @@ the weight in the sliced file to show what each print's filament cost.
 
 ## Back up your settings
 
-**Settings → App → Back up settings…** saves your Sinric keys, printers and messages to a
+**Settings → General → Back up settings…** saves your Sinric keys, printers and messages to a
 file. Use **Restore settings…** to load it on a new PC or after a reinstall. The backup contains your
 Sinric App Secret, so keep it somewhere private.
 
@@ -254,7 +262,7 @@ Sinric App Secret, so keep it somewhere private.
 | An Echo doesn't speak | Check that **Announce on Alexa** is ticked, that both doorbells are green in Sinric Pro, that each doorbell has its Alexa routine (see step 2 above) with the right Echo chosen, and that Do Not Disturb is off and the volume is up. |
 | The app says "Getting Node.js for Alexa alerts", Node.js wasn't found, or it couldn't reach the alert helper | The installer includes Node.js. If a copy doesn't have it, the app downloads the official Node.js from nodejs.org by itself (about 30 MB, checked against nodejs.org's published checksum) and then starts the alert helper. That happens once and needs an internet connection. If the download fails, the message says why; run **U1-Announcer1-Installer.exe** once to fix it. If there's no Node.js message at all, **Announce on Alexa** is probably off or the keys and IDs are blank. Tick it, fill them in and click **Save**: saving starts the helper. The log (**Settings → App → Open log**) has lines starting "Alert helper:" that say what went wrong. |
 | The doorbells stay red in Sinric Pro | The helper isn't running or can't sign in. Check the App Key, App Secret and doorbell IDs in **Settings → Alexa**, click **Save**, and look at the "Alert helper:" lines in the log. |
-| A printer shows **Offline** | Its IP address probably changed. Check it on the printer's screen, update it in **Settings → Printers**, and set up an IP reservation so it doesn't happen again. |
-| Dashboard won't load on a phone | Use the IP address from **Settings → App**, and make sure the PC allowed the app through Windows Firewall. |
+| A printer shows **Offline** | Its IP address probably changed. Open **Settings → Printers**, click **Scan network**, accept the new address and click **Save**. Then set up an IP reservation so it doesn't happen again. |
+| Dashboard won't load on a phone | Use the IP address from **Settings → Dashboard**, and make sure the PC allowed the app through Windows Firewall. |
 | Microsoft Defender blocks the download | Defender sometimes flags new, unsigned apps by mistake. Report it at [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/wdsi/filesubmission) as "Incorrectly detected". On a work PC, check with your IT team first. |
-| Something else | Right-click the tray icon → **Settings** → **App** → **Open log** to see what the app saw, or **Send feedback** to report it. |
+| Something else | Right-click the tray icon → **Settings** → **General** → **Open log** to see what the app saw, or **Send feedback** to report it. |

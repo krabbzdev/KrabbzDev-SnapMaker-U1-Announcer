@@ -24,7 +24,7 @@ KrabbzDev's U1 Monitor and Alert Tool is a Windows tray app for Snapmaker U1 pri
 - Pause and resume.
 - Cancel, which asks you to confirm and is off by default because a cancelled print can't be resumed.
 - Speed from 50% to 150% in 10% steps, flow from 80% to 120% in 5% steps, part and chamber fans in 10% steps, and the chamber light.
-- Each control has its own on/off switch under **Settings → Controls**. A switched-off control disappears from the dashboard and the app refuses it.
+- Each control has its own on/off switch under **Settings → Dashboard**. A switched-off control disappears from the dashboard and the app refuses it.
 - Heater temperatures, moving or homing, emergency stop and restarts are left out on purpose.
 
 ### Alerts
@@ -42,7 +42,7 @@ KrabbzDev's U1 Monitor and Alert Tool is a Windows tray app for Snapmaker U1 pri
 ## Limits to know
 
 - The dashboard controls have no password. Anyone who can open the dashboard can use them.
-- The Sinric App Key and Secret are stored in plain text, and settings backups contain them.
+- The Sinric App Secret is stored encrypted on the PC; settings backups contain it in plain text.
 - Run the app on one PC only, or every announcement plays twice.
 - Alexa says a fixed phrase, so it can't name the printer. The Windows notification can.
 - The printers don't report remaining filament and have no live camera feed.

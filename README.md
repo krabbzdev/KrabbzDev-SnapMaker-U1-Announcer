@@ -37,14 +37,14 @@ Snapmaker U1 printers  <--- local network (IP address) --->  the app on a Window
 ```
 
 - **Runs on:** one Windows PC that stays on and signed in. It lives in the tray, starts with Windows, and updates itself once a day.
-- **Settings:** four tabs (Alexa, Printers, Controls, App). They are stored per Windows account and survive updates, reinstalls and uninstalls. You can back them up and restore them from the App tab.
+- **App window:** an Overview of every printer, and Settings with five tabs (Printers, Alerts, Alexa, Dashboard, General). Settings are stored per Windows account and survive updates, reinstalls and uninstalls. You can back them up and restore them from the General tab.
 - **Dashboard details:** the tray icon turns blue while printing, green when idle, red on error and grey when a printer is offline. Each toolhead tile shows the loaded filament, each card shows the firmware version, and each print shows an estimated filament cost based on your cost per roll.
-- **Troubleshooting:** the app keeps a log (**Settings → App → Open log**), and the [guide](GUIDE.md) has a troubleshooting table for the common problems.
+- **Troubleshooting:** the app keeps a log (**Settings → General → Open log**), and the [guide](GUIDE.md) has a troubleshooting table for the common problems.
 
 ### Things to know
 
-- **Dashboard controls have no password.** Anyone who can open the dashboard can pause, resume, change speed, flow, fans, and the chamber light, so share the address only with people you trust. Cancel is off by default, and every control has its own switch in **Settings → Controls**. Heater temperatures, moving or homing, emergency stop and restarts are left out on purpose.
-- **Your Sinric App Key and Secret are stored in plain text** in the settings file, and a settings backup contains them. Keep backups somewhere private.
+- **Dashboard controls have no password.** Anyone who can open the dashboard can pause, resume, change speed, flow, fans, and the chamber light, so share the address only with people you trust. Cancel is off by default, and every control has its own switch in **Settings → Dashboard**. Heater temperatures, moving or homing, emergency stop and restarts are left out on purpose.
+- **Your Sinric App Secret is stored encrypted** in the settings file (for your Windows account on that PC), but a settings backup contains it in plain text. Keep backups somewhere private.
 - **Run the app on one PC only,** or every announcement plays twice.
 - **Alexa says a fixed phrase** you choose in its routine, so it can't name the printer. The Windows notification can.
 - **The printers don't report remaining filament** on a spool and don't offer a live camera feed, so the dashboard shows neither. Saved timelapse recordings play from the printer.
