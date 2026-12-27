@@ -1,10 +1,10 @@
-# KrabbzDev's U1 Monitor and Alert Tool
+# KrabbzDev-SnapMaker Manager
 
 A Windows tray app for Snapmaker U1 printers on your home network. It watches your printers, shows them on a live dashboard, and tells you through Alexa and Windows notifications when a print finishes, fails, or is cancelled.
 
 [![Download the installer](https://img.shields.io/badge/Download%20the%20installer-U1--Announcer1--Installer.exe-0048FE?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/krabbzdev/KrabbzDev-SnapMaker-U1-Announcer/releases/latest/download/U1-Announcer1-Installer.exe)
 
-![The U1 Monitor and Alert Tool dashboard](images/dashboard.png)
+![The KrabbzDev-SnapMaker Manager dashboard](images/dashboard.png)
 
 ## Why I built it
 
@@ -14,7 +14,10 @@ I wanted Alexa to tell me when a print finished. I didn't want to keep walking t
 
 - **Alexa announcements:** Your Echo speaks up when a print finishes, fails, or is cancelled.
 - **Live dashboard:** It shows progress, model preview, temperatures, filament, and recent prints. You can open it on the PC or on any phone or computer on your network.
-- **Print controls:** You can pause, resume, and adjust speed, flow, fans, and the chamber light from the dashboard, and set what filament is on each toolhead. Each control has an on/off switch in Settings.
+- **Printer camera:** Each printer's card shows a live picture from its camera.
+- **Print controls:** You can pause and resume, switch the chamber light, skip one object on the plate, preheat the bed, change print options, and set what filament is on each toolhead. Each control has an on/off switch in Settings.
+- **Phone alerts:** Optional alerts to ntfy, Telegram, Discord or a web address when a print starts, pauses, finishes or fails, and at the progress points you pick.
+- **Cost, files and maintenance:** Filament and electricity cost per print, the files on each printer, and reminders for upkeep and warranty.
 - **Reports and recordings:** You can see how much you printed over 7 days, 30 days, or all time, and play the timelapse videos saved on your printers.
 - **Windows notifications:** These show the printer, the print name, and how long it took.
 

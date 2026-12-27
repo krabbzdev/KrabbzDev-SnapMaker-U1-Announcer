@@ -1,4 +1,4 @@
-# How to use KrabbzDev's U1 Monitor and Alert Tool
+# How to use KrabbzDev-SnapMaker Manager
 
 One Windows app for Snapmaker U1 printers on your home network:
 
@@ -6,7 +6,7 @@ One Windows app for Snapmaker U1 printers on your home network:
 - **Monitor:** a live dashboard showing every printer's progress, model preview, temperatures,
   filament and recent prints, on this PC or any phone or computer on your network.
 
-![The U1 Monitor and Alert Tool dashboard](images/dashboard.png)
+![The KrabbzDev-SnapMaker Manager dashboard](images/dashboard.png)
 
 > **Alexa announcements use [Sinric Pro](https://sinric.pro/)**, a third-party service and Alexa
 > skill (not part of this app), plus a small helper that the app runs for you. You'll need a free
@@ -132,7 +132,7 @@ delete `%APPDATA%\U1-Announcer` too for a clean slate.
 ## Set up the app
 
 The **Settings** window opens the first time you run the app. You can open it again any time from
-the tray icon (right-click → **Settings**) or from the dashboard (the cog wheel → **Settings**).
+the tray icon (right-click → **Settings**) or from the dashboard (the blue **Settings** button).
 
 1. **Alexa:** switch on **Announce on Alexa**, enter your Sinric **App Key**, **App Secret** and the two
    **doorbell IDs**, and click **Save**. Then click **Send test**. Your Echo should say the
@@ -161,18 +161,32 @@ awake and signed in, and run the app on **one PC only**, or every announcement p
 - **Tray icon colour:** blue = printing, green = idle, red = error, grey = printer offline.
   Hover over it for each printer's status.
 - **Reports:** the **Reports** button shows how much you printed in the past 7 days, the past 30 days, or **all time** (everything the printers still have on record): prints, printing time and estimated filament, per printer and as a chart. Switch period with the buttons at the top of the report.
-- **Speed control:** while a print is running or paused, the **−** and **+** next to *Speed / Flow*
-  on its card change the print speed in 10% steps, from 50% to 150%. It's available to any device
-  that can open the dashboard, so only share the address with people you trust. To turn it off, set
-  `"AllowSpeedControl": false` in `settings.json`.
 - **Recordings:** the **Recordings** button lists the timelapse videos saved on your printers, grouped by printer, and plays them in the page. They stream straight from the printer, so nothing is copied to the PC, and you can skip around or download them. The printers don't offer a live camera feed.
-- **Chamber light:** the **lightbulb** on each printer's card (amber when the light is on, an outline when it's off) switches the chamber LED. Like speed control, anyone who can open the dashboard can use it. Turning the light off during a print leaves timelapse frames dark. To remove the button, set `"AllowLightControl": false` in `settings.json`.
-- **Print controls:** on a printer's card, **Pause** and **Resume** appear while a print is running or paused. **Cancel** sits next to them, asks you to confirm first, and is **off by default** because a cancelled print can't be resumed. **Flow** (80% to 120%, steps of 5%) and the **Part** and **Chamber** fans (steps of 10%) have their own **−** and **+**. Each control has an on/off switch in **Settings → Dashboard → Printer controls**, together with the speed and light controls. A control that's switched off disappears from the dashboard and the app refuses it. Like speed, anyone who can open the dashboard can use these, so only share the address with people you trust. Heater temperatures, moving or homing the printer, emergency stop and restarts are left out on purpose.
+- **Chamber light:** the **lightbulb** on each printer's card (amber when the light is on, an outline when it's off) switches the chamber LED. Anyone who can open the dashboard can use it. Turning the light off during a print leaves timelapse frames dark. To remove the button, set `"AllowLightControl": false` in `settings.json`.
+- **Print controls:** on a printer's card, **Pause** and **Resume** appear while a print is running or paused. **Cancel** sits next to them, asks you to confirm first, and is **off by default** because a cancelled print can't be resumed.
 - **Filament and firmware:** each toolhead tile shows the loaded filament type (hover for vendor and sub-type), and the firmware version is at the bottom of each printer's card. The printers don't report how much filament is left on a spool.
 - **Estimated cost:** the green box under each print works out what its filament costs from the weight in the sliced file, against a 1000 g roll. Set your cost per roll in **Settings → Dashboard → Estimated cost** (it starts at $20), and the box's name shows it. It also shows the cost so far.
 - **Filament used:** next to the cost, a spool that empties as the print goes, the grams used out of the file's total, a percentage bar, the length, and how much is left. A file sliced without a weight shows meters only.
-- **Fans:** the part fan, chamber fan and exhaust share one box, each with a bar and, where allowed, its − / + buttons.
 - **Edit roll:** click a toolhead tile to tell the printer what filament is on it: type, brand, variant and colour. It is saved on the printer, the same as editing the roll on its screen, and the printer resets that toolhead's flow calibration value. It isn't offered while a print is running or paused, on an empty toolhead, or for a roll the printer identified itself. Names can use letters, numbers and + . _ - only (no spaces).
+- **Printer cards:** each card shows the printer's camera on top when it has a picture, then the file, layer and one
+  percentage. Elapsed time, time left and the finish time sit in the card's header. Chamber temperature, speed,
+  flow and Z height are shown on one line to read; they aren't changed from the dashboard any more.
+- **Exclude objects:** while printing, **Objects** on the card shows the plate and a list of the objects on it. Pick
+  one to stop printing just that object (for example one that came loose). It asks first and can't be undone.
+- **Options:** the **Options** button on a card opens the printer's print options (bed levelling, flow calibration,
+  timelapse, automatic refill, tangle detection, light off at the end), **bed preheat** (up to 100 °C, only while
+  idle) and the **colour to toolhead** map. The printer refuses some of these during a print, and the page says so.
+- **Files:** the **Files** button lists the sliced files on each printer; you can search and sort it. **Print** and
+  **Delete** appear only after you switch them on in **Settings → Dashboard → Printer controls** (both are off to
+  begin with). Each asks first.
+- **Maintenance:** the **Maintenance** button lists upkeep jobs per printer, counted in printing hours, plus the
+  warranty end date when you enter the purchase date. Tick a job when you've done it. You get a Windows
+  notification (and a phone alert, if set up) when a job comes due.
+- **Phone alerts:** **Settings → Alerts → Phone alerts** sends alerts to ntfy, Telegram, Discord or a web address
+  when a print starts, pauses, finishes or fails, and at the progress points you list (for example 50). It is off
+  until you switch it on. Tokens and web addresses are stored encrypted on this PC. **Send a test** checks it.
+- **Electricity and Full Spectrum:** the cost box adds electricity when you enter a price per kWh in
+  **Settings → Dashboard**, shows grams per toolhead, and a print sliced for Full Spectrum gets a badge.
 - **Alexa on/off:** **Settings → Alexa → Announce on Alexa** switches spoken alerts off and
   on without losing your settings.
 - **Updates** install themselves (checked once a day). If you turned automatic updates off, or an update fails, the app
@@ -180,11 +194,11 @@ awake and signed in, and run the app on **one PC only**, or every announcement p
   the dashboard's lower right. The **Check for updates** button in the dashboard looks for a newer
   version from any device; installing is only offered on the PC running the app. After an update,
   click the notification to see what's new.
-- **Cog wheel → Settings** (dashboard top right) opens the Settings window on the PC running the app.
+- **Settings** (the blue button, dashboard top right) opens the Settings window on the PC running the app.
 
 ## Settings reference
 
-Open **Settings** from the tray icon (right-click → **Settings**) or the dashboard's cog wheel
+Open **Settings** from the tray icon (right-click → **Settings**) or the dashboard's blue **Settings** button
 button. It has five tabs. Nothing changes until you click **Save**, which applies your changes at once and returns to Overview. If you leave Settings or close the window with unsaved changes, it asks **Save now?** first. **Cancel** throws your edits away.
 
 ### Printers tab
@@ -229,12 +243,16 @@ button. It has five tabs. Nothing changes until you click **Save**, which applie
 |---|---|
 | **Addresses** | The links open the dashboard. Use the IP address one on phones and other computers. |
 | **Open the dashboard when the app starts** | Off by default. On opens the dashboard in your browser each time the app launches. |
-| **Speed − / +** | Print speed in 10% steps, 50% to 150%. |
-| **Flow − / +** | Flow rate, 80% to 120% in 5% steps. |
 | **Pause and resume** | The **Pause** and **Resume** buttons. |
 | **Cancel print** | Off by default. Asks you to confirm first, and a cancelled print can't be resumed. |
-| **Part and chamber fans − / +** | Fan speed in steps of 10%. |
 | **Chamber light** | The lightbulb button that switches the chamber LED. |
+| **Exclude objects** | The **Objects** button that stops printing one object on the plate. |
+| **Print options** | The switches in the **Options** popup and the colour to toolhead map. |
+| **Bed preheat** | Heating the bed from the **Options** popup while the printer is idle. |
+| **Start prints** | Off by default. The **Print** button in **Files**. |
+| **Delete files** | Off by default. The **Delete** button in **Files**. |
+| **Show the printer camera** | The live picture on each card. |
+| **Electricity price / Printer watts** | Adds electricity to the estimated cost. Leave the price at 0 to leave it out. |
 | **Edit filament rolls** | Click a toolhead on the dashboard to set its roll's type, brand and colour. Not while printing. |
 | **Cost per roll ($)** | The price of a 1000 g roll (default $20). The dashboard multiplies it by the weight in the sliced file to show what each print's filament cost. |
 
