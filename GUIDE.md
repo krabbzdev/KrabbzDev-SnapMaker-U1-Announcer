@@ -168,7 +168,12 @@ awake and signed in, and run the app on **one PC only**, or every announcement p
 - **Estimated cost:** the green box under each print works out what its filament costs from the weight in the sliced file, against a 1000 g roll. Set your cost per roll in **Settings → Dashboard → Estimated cost** (it starts at $20), and the box's name shows it. It also shows the cost so far.
 - **Filament used:** next to the cost, a spool that empties as the print goes, the grams used out of the file's total, a percentage bar, the length, and how much is left. A file sliced without a weight shows meters only.
 - **Edit roll:** click a toolhead tile to tell the printer what filament is on it: type, brand, variant and colour. It is saved on the printer, the same as editing the roll on its screen, and the printer resets that toolhead's flow calibration value. It isn't offered while a print is running or paused, on an empty toolhead, or for a roll the printer identified itself. Names can use letters, numbers and + . _ - only (no spaces).
-- **Printer cards:** each card shows the printer's camera on top when it has a picture, then the file, layer and one
+- **Your printers:** **Settings → Printers** lists each printer's name, IP address and MAC address. Click the pencil
+  (or the name) to rename one. The app remembers each printer by its MAC address and also keeps its name on the
+  printer itself, so **Scan network** on any PC recognises a printer you already have. A scan never adds a printer
+  twice, and it removes copies of a printer that is listed more than once.
+- **Printer cards:** the top of each card is split: the model on the left, filling in as it prints, and the printer's
+  camera on the right (the camera takes the whole width when the file has no picture). Below are the file, layer and one
   percentage. Elapsed time, time left and the finish time sit in the card's header. Chamber temperature, speed,
   flow and Z height are shown on one line to read; they aren't changed from the dashboard any more.
 - **Exclude objects:** while printing, **Objects** on the card shows the plate and a list of the objects on it. Pick
